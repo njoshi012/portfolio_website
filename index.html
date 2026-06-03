@@ -1,0 +1,1660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neel Joshi · Senior Shopify Developer</title>
+  <meta name="description" content="Senior Shopify Developer · 8+ years · ₹1000cr+ revenue managed across BetterAlt, BellaVita, Rubans, GNC India, MinistryOfNuts. Based in Mumbai." />
+  <meta property="og:title" content="Neel Joshi · Senior Shopify Developer" />
+  <meta property="og:description" content="8+ years architecting & scaling D2C eCommerce platforms. ₹1000cr+ revenue managed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neeljoshi.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Neel Joshi · Senior Shopify Developer" />
+  <meta name="twitter:description" content="8+ years architecting & scaling D2C eCommerce platforms. ₹1000cr+ revenue managed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- ─── JSON-LD Person schema ──────────────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Neel Jayesh Joshi",
+    "jobTitle": "Senior Shopify Developer & Architect",
+    "url": "https://neeljoshi.dev",
+    "email": "neeljoshi12@gmail.com",
+    "telephone": "+918898454494",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" }
+  }
+  </script>
+
+  <style>
+    /* ─── TOKENS · LIGHT MODE ─────────────────────────────────────────── */
+    :root {
+      /* Backgrounds */
+      --bg:           #f8f9fb;
+      --bg-elev:      #ffffff;
+      --bg-grad:      radial-gradient(1100px 560px at 75% -8%,  rgba(37,99,235,.045),  transparent 60%),
+                      radial-gradient(900px  500px at 5%  35%,  rgba(124,58,237,.03),  transparent 65%),
+                      radial-gradient(600px  400px at 50% 100%, rgba(37,99,235,.025),  transparent 60%);
+
+      /* Surfaces (glass cards, nav, overlays) */
+      --surface:      rgba(255,255,255,.72);
+      --surface-2:    rgba(255,255,255,.88);
+      --surface-3:    rgba(255,255,255,.96);
+
+      /* Borders */
+      --border:       rgba(15,23,42,.07);
+      --border-2:     rgba(15,23,42,.13);
+
+      /* Typography */
+      --ink:          #0f172a;   /* primary — near-black, not pure #000 */
+      --ink-2:        #475569;   /* secondary — slate-600 */
+      --muted:        #94a3b8;   /* tertiary — slate-400 */
+      --dim:          #cbd5e1;   /* footer gradient end — slate-300 */
+
+      /* Accent — Blue/Violet premium pair */
+      --accent:       #2563eb;              /* blue-600  */
+      --accent-hi:    #1d4ed8;              /* blue-700  (darker = more premium on hover) */
+      --accent-glow:  rgba(37,99,235,.18);
+      --accent-soft:  rgba(37,99,235,.07);
+      --accent-2:     #7c3aed;              /* violet-600 — used in hero gradient */
+
+      /* Shadows — the key to premium light UI */
+      --shadow-xs:    0 1px 2px rgba(15,23,42,.05);
+      --shadow-sm:    0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.05);
+      --shadow-md:    0 4px 6px -1px rgba(15,23,42,.07), 0 2px 4px -2px rgba(15,23,42,.05);
+      --shadow-lg:    0 10px 24px -3px rgba(15,23,42,.09), 0 4px 8px -4px rgba(15,23,42,.06);
+      --shadow-xl:    0 20px 40px -8px rgba(15,23,42,.12), 0 8px 16px -6px rgba(15,23,42,.07);
+      --shadow-card:  0 1px 3px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.04);
+      --shadow-lift:  0 8px 24px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+
+      /* Fonts */
+      --fd: "Geist", "Inter Tight", system-ui, -apple-system, sans-serif;
+      --fb: "Inter", system-ui, -apple-system, sans-serif;
+      --fm: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+      /* Radii */
+      --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+
+      /* Layout */
+      --container-w: 1280px;
+      --container-px: clamp(20px, 4vw, 56px);
+      --section-py:   clamp(72px, 12vh, 132px);
+
+      /* Easing */
+      --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ─── RESET ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--fb);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    /* subtle dot grid — premium light-mode texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle, rgba(15,23,42,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    dl, dd { margin: 0; }
+    ::selection { background: var(--accent); color: #ffffff; }
+
+    /* ─── LAYOUT ──────────────────────────────────────────────────────── */
+    .container { width: 100%; max-width: var(--container-w); margin-inline: auto; padding-inline: var(--container-px); }
+    section { padding-block: var(--section-py); position: relative; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ─── TYPOGRAPHY ──────────────────────────────────────────────────── */
+    .display-1 {
+      font-family: var(--fd); font-size: clamp(48px, 8.5vw, 124px);
+      line-height: 0.92; letter-spacing: -0.04em; font-weight: 500;
+      text-wrap: balance; margin: 0;
+    }
+    .display-2 {
+      font-family: var(--fd); font-size: clamp(40px, 6vw, 84px);
+      line-height: 0.96; letter-spacing: -0.035em; font-weight: 500;
+      text-wrap: balance; margin: 0;
+    }
+    .h1 { font-family: var(--fd); font-size: clamp(32px, 4.5vw, 56px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 500; margin: 0; }
+    .h2 { font-family: var(--fd); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 500; margin: 0; }
+    .h3 { font-family: var(--fd); font-size: 20px; font-weight: 500; line-height: 1.2; margin: 0; }
+    .lead { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; max-width: 56ch; }
+    .body { color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+    .eyebrow { font-family: var(--fm); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+    .eyebrow .num { color: var(--accent); }
+    .accent { color: var(--accent); }
+    .accent-italic { color: var(--accent); font-style: italic; font-weight: 400; }
+    .label { font-family: var(--fm); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+    /* ─── BUTTONS ─────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: var(--r-full);
+      font-family: var(--fb); font-size: 14px; font-weight: 500; letter-spacing: -0.005em;
+      border: 1px solid var(--border-2);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform .18s var(--ease-out), background .18s, border-color .18s, box-shadow .18s, color .18s;
+      white-space: nowrap; position: relative; cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-3); border-color: rgba(15,23,42,.18); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); box-shadow: var(--shadow-xs); }
+    .btn .arrow { transition: transform .2s var(--ease-out); }
+    .btn:hover .arrow { transform: translateX(3px); }
+    .btn--primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 1px 2px rgba(37,99,235,.20), 0 4px 12px rgba(37,99,235,.22), inset 0 1px 0 rgba(255,255,255,.15);
+      font-weight: 600;
+    }
+    .btn--primary:hover {
+      background: var(--accent-hi);
+      box-shadow: 0 1px 2px rgba(37,99,235,.22), 0 8px 20px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.12);
+      transform: translateY(-2px);
+    }
+    .btn--primary:active { transform: translateY(0); box-shadow: 0 1px 2px rgba(37,99,235,.20); }
+    .btn--lg { padding: 14px 24px; font-size: 15px; }
+    .btn--sm { padding: 8px 14px; font-size: 13px; }
+    .btn--ghost { background: transparent; border-color: var(--border-2); box-shadow: none; color: var(--ink-2); }
+    .btn--ghost:hover { background: rgba(15,23,42,.04); border-color: rgba(15,23,42,.16); color: var(--ink); box-shadow: none; }
+
+    /* ─── CARD ────────────────────────────────────────────────────────── */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      transition: border-color .22s var(--ease-out), box-shadow .22s var(--ease-out), transform .22s var(--ease-out);
+    }
+    .card:hover { border-color: var(--border-2); box-shadow: var(--shadow-lift); }
+
+    /* ─── TAG / CHIP ──────────────────────────────────────────────────── */
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border: 1px solid var(--border-2); border-radius: var(--r-full);
+      font-family: var(--fm); font-size: 11px; letter-spacing: .02em;
+      color: var(--ink-2); background: rgba(255,255,255,.8);
+    }
+    .tag--accent { color: var(--accent); border-color: rgba(37,99,235,.2); background: rgba(37,99,235,.06); }
+    .tech-chip {
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--r-sm);
+      font-family: var(--fm); font-size: 12px; color: var(--ink-2); background: #ffffff;
+      box-shadow: var(--shadow-xs);
+      transition: background .15s, border-color .15s, color .15s, box-shadow .15s; display: inline-block;
+    }
+    .tech-chip:hover { background: rgba(37,99,235,.06); border-color: rgba(37,99,235,.25); color: var(--accent); box-shadow: none; }
+
+    /* ─── PULSE DOT ───────────────────────────────────────────────────── */
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: pulse 2.4s var(--ease-out) infinite; display: inline-block; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+    /* ─── NAV ─────────────────────────────────────────────────────────── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: backdrop-filter .2s, background .2s, border-color .2s, box-shadow .2s; }
+    .nav__inner { max-width: var(--container-w); margin-inline: auto; padding: 16px var(--container-px); display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .nav.is-scrolled {
+      background: rgba(248,249,251,.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border), 0 4px 16px rgba(15,23,42,.05);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--fd); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+    .brand__mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; box-shadow: 0 2px 6px rgba(37,99,235,.35); }
+    .brand__suffix { color: var(--muted); font-family: var(--fm); font-size: 12px; font-weight: 400; }
+    .nav__links {
+      display: flex; gap: 2px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      padding: 4px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-xs);
+    }
+    .nav__links a { padding: 6px 14px; font-size: 13px; color: var(--ink-2); border-radius: var(--r-full); transition: background .15s, color .15s; font-weight: 450; }
+    .nav__links a:hover { color: var(--ink); background: rgba(15,23,42,.05); }
+    .nav__cta { display: flex; align-items: center; gap: 10px; }
+    .nav__menu-btn { display: none; }
+    @media (max-width: 900px) {
+      .nav__links { display: none; }
+      .nav__cta .btn--ghost { display: none; }
+      .nav__menu-btn { display: inline-flex; width: 40px; height: 40px; border-radius: var(--r-full); border: 1px solid var(--border); background: #ffffff; box-shadow: var(--shadow-xs); align-items: center; justify-content: center; color: var(--ink); }
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────────────── */
+    .hero { padding-top: clamp(120px, 18vh, 180px); padding-bottom: var(--section-py); }
+    .hero__top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+    .hero__pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px; border-radius: var(--r-full);
+      background: rgba(255,255,255,.85);
+      border: 1px solid var(--border-2);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.8);
+      font-family: var(--fm); font-size: 12px; color: var(--ink-2); letter-spacing: .02em;
+      backdrop-filter: blur(8px);
+    }
+    .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .hero__bento { margin-top: clamp(48px, 8vh, 80px); display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+    .hero__bento .card { padding: 20px; min-height: 220px; display: flex; flex-direction: column; gap: 12px; }
+    .bento-featured {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+      overflow: hidden;
+      border-color: rgba(37,99,235,.12);
+    }
+    .bento-featured__img {
+      flex: 1; border-radius: var(--r-md); min-height: 80px;
+      background:
+        repeating-linear-gradient(135deg, rgba(37,99,235,.025) 0 12px, rgba(124,58,237,.02) 12px 13px),
+        linear-gradient(135deg, rgba(37,99,235,.08), rgba(124,58,237,.06));
+      border: 1px solid rgba(37,99,235,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--fm); font-size: 11px; color: var(--muted);
+    }
+    .bento-stat {
+      background: linear-gradient(145deg, rgba(37,99,235,.06) 0%, rgba(37,99,235,.02) 100%);
+      border-color: rgba(37,99,235,.15);
+    }
+    .bento-stat__num { font-family: var(--fd); font-size: clamp(40px, 5vw, 64px); font-weight: 500; line-height: .95; color: var(--accent); letter-spacing: -0.03em; }
+    .bento-stack-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 900px) { .hero__bento { grid-template-columns: 1fr 1fr; } .hero__bento .bento-featured { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .hero__bento { grid-template-columns: 1fr; } }
+
+    /* ─── MARQUEE ─────────────────────────────────────────────────────── */
+    .marquee {
+      margin-top: clamp(40px, 6vh, 56px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden; position: relative;
+      background: rgba(248,249,251,.6);
+      mask-image: linear-gradient(90deg, transparent, #fff 12%, #fff 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #fff 12%, #fff 88%, transparent);
+    }
+    .marquee__track { display: flex; gap: 56px; padding-block: 18px; font-family: var(--fm); font-size: 12px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee__track:hover { animation-play-state: paused; }
+    .marquee__track span.accent { color: var(--accent); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION HEADER ──────────────────────────────────────────────── */
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(40px, 6vh, 64px); flex-wrap: wrap; }
+    .sec-head__left { display: flex; flex-direction: column; gap: 12px; max-width: 700px; }
+    .sec-head__right { color: var(--muted); font-size: 14px; max-width: 360px; text-align: right; }
+
+    /* ─── ABOUT ───────────────────────────────────────────────────────── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-card {
+      padding: 20px; background: #ffffff; border: 1px solid var(--border);
+      border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 6px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .2s var(--ease-out), border-color .2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-lift); border-color: var(--border-2); }
+    .stat-card__num { font-family: var(--fd); font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
+    .about-timeline { margin-top: 40px; position: relative; padding-top: 24px; border-top: 1px solid var(--border); }
+    .about-timeline__rail { position: relative; margin-top: 32px; height: 1px; background: var(--border); }
+    .about-timeline__dots { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .about-timeline__dot { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .about-timeline__dot::before { content: ""; position: absolute; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg-elev); border: 1.5px solid var(--border-2); box-shadow: var(--shadow-xs); }
+    .about-timeline__dot.is-now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(37,99,235,.12), var(--shadow-sm); }
+    .about-timeline__co { position: absolute; bottom: 18px; font-family: var(--fm); font-size: 11px; color: var(--ink-2); text-align: center; white-space: nowrap; }
+    .about-timeline__dot:nth-child(even) .about-timeline__co { top: 18px; bottom: auto; }
+    .about-timeline__year { position: absolute; top: 18px; font-family: var(--fm); font-size: 11px; color: var(--muted); }
+    .about-timeline__dot:nth-child(even) .about-timeline__year { bottom: 18px; top: auto; }
+    @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } .about-timeline__rail { display: none; } }
+
+    /* ─── SERVICES ────────────────────────────────────────────────────── */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .service {
+      padding: 24px; display: flex; flex-direction: column; gap: 14px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      min-height: 220px; box-shadow: var(--shadow-card);
+      transition: border-color .22s, box-shadow .22s var(--ease-out), transform .22s var(--ease-out);
+      position: relative; overflow: hidden;
+    }
+    .service::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(124,58,237,.03) 60%, transparent);
+      opacity: 0; transition: opacity .22s;
+    }
+    .service:hover { transform: translateY(-3px); border-color: rgba(37,99,235,.2); box-shadow: var(--shadow-lift); }
+    .service:hover::before { opacity: 1; }
+    .service__head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .service__icon {
+      width: 40px; height: 40px; border-radius: var(--r-md);
+      background: rgba(37,99,235,.07); border: 1px solid rgba(37,99,235,.15);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--accent);
+    }
+    .service__num { font-family: var(--fm); font-size: 11px; color: var(--muted); }
+    .service__title { font-family: var(--fd); font-size: 17px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+    .service__desc { font-size: 13px; color: var(--ink-2); }
+    .service__link { margin-top: auto; font-family: var(--fm); font-size: 11px; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; transition: gap .2s var(--ease-out); }
+    .service:hover .service__link { gap: 10px; }
+    @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px)  { .services-grid { grid-template-columns: 1fr; } }
+
+    /* ─── PROJECTS ────────────────────────────────────────────────────── */
+    .projects-filter { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+    .projects { display: flex; flex-direction: column; gap: 64px; }
+    .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; transition: opacity .3s; }
+    .project.is-hidden { display: none; }
+    .project:nth-child(even) .project__media { order: 2; }
+    .project__media {
+      border-radius: var(--r-xl); border: 1px solid var(--border); aspect-ratio: 4/3;
+      position: relative; overflow: hidden;
+      background:
+        repeating-linear-gradient(135deg, rgba(37,99,235,.025) 0 12px, rgba(124,58,237,.015) 12px 13px),
+        linear-gradient(145deg, rgba(37,99,235,.07) 0%, rgba(124,58,237,.05) 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .project__media::after {
+      content: attr(data-label); position: absolute; top: 16px; left: 16px;
+      font-family: var(--fm); font-size: 11px; letter-spacing: .08em;
+      padding: 4px 10px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--border-2);
+      border-radius: var(--r-full); color: var(--ink-2);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-xs);
+    }
+    .project__body { display: flex; flex-direction: column; gap: 16px; }
+    .project__meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .project__title { font-family: var(--fd); font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+    .project__rows { display: grid; grid-template-columns: 100px 1fr; gap: 8px 16px; font-size: 14px; }
+    .project__rows dt { color: var(--muted); font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding-top: 4px; }
+    .project__rows dd { color: var(--ink-2); }
+    .project__stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project__metrics { display: flex; gap: 28px; margin-top: 8px; flex-wrap: wrap; }
+    .project__metric-num { font-family: var(--fd); font-size: clamp(24px, 2.8vw, 36px); font-weight: 500; letter-spacing: -0.02em; color: var(--accent); line-height: 1; }
+    .project__metric-label { font-family: var(--fm); font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+    .project__cta { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    @media (max-width: 900px) { .project { grid-template-columns: 1fr; gap: 24px; } .project:nth-child(even) .project__media { order: 0; } }
+
+    /* ─── TECH STACK ──────────────────────────────────────────────────── */
+    .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tech-card {
+      padding: 20px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color .2s, box-shadow .2s var(--ease-out), transform .2s var(--ease-out);
+    }
+    .tech-card:hover { border-color: rgba(37,99,235,.2); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+    .tech-card__head { display: flex; justify-content: space-between; align-items: center; }
+    .tech-card__cat { font-family: var(--fd); font-size: 16px; font-weight: 500; color: var(--ink); }
+    .tech-card__count { font-family: var(--fm); font-size: 11px; color: var(--muted); }
+    .tech-card__items { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .tech-grid { grid-template-columns: 1fr; } }
+
+    /* ─── EXPERIENCE ──────────────────────────────────────────────────── */
+    .xp { position: relative; }
+    .xp__rail { position: absolute; left: 12px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+    .xp__list { display: flex; flex-direction: column; gap: 12px; padding-left: 36px; }
+    .xp__item {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 18px 24px; display: grid; grid-template-columns: 160px 1fr auto; gap: 20px; align-items: center;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      transition: border-color .2s, box-shadow .2s var(--ease-out), transform .2s var(--ease-out);
+    }
+    .xp__item:hover { border-color: rgba(37,99,235,.2); box-shadow: var(--shadow-lift); transform: translateX(3px); }
+    .xp__item::before { content: ""; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: #ffffff; border: 1.5px solid var(--border-2); box-shadow: var(--shadow-xs); }
+    .xp__item.is-now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+    .xp__year { font-family: var(--fm); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+    .xp__role { font-family: var(--fd); font-size: 17px; font-weight: 500; color: var(--ink); }
+    .xp__co { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+    .xp__stack { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 760px) { .xp__item { grid-template-columns: 1fr; gap: 8px; padding: 16px 18px; } .xp__stack { justify-content: flex-start; } }
+
+    /* ─── PROCESS ─────────────────────────────────────────────────────── */
+    .proc-rail { position: relative; margin-top: 32px; }
+    .proc-rail::before { content: ""; position: absolute; left: 32px; right: 32px; top: 28px; height: 1px; background: var(--border); }
+    .proc-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; position: relative; }
+    .proc-step { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .proc-step__node {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #ffffff; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--fd); font-size: 14px; font-weight: 500; color: var(--ink-2);
+      transition: box-shadow .2s, border-color .2s, color .2s;
+    }
+    .proc-step:hover .proc-step__node { border-color: rgba(37,99,235,.3); color: var(--accent); box-shadow: var(--shadow-md); }
+    .proc-step.is-active .proc-step__node {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+      box-shadow: 0 0 0 5px rgba(37,99,235,.12), var(--shadow-md);
+    }
+    .proc-step__title { font-family: var(--fd); font-size: 14px; font-weight: 500; color: var(--ink); }
+    .proc-step__sub { font-family: var(--fm); font-size: 10px; color: var(--muted); letter-spacing: .08em; }
+    @media (max-width: 1000px) { .proc-steps { grid-template-columns: repeat(4, 1fr); } .proc-rail::before { display: none; } }
+    @media (max-width: 600px) { .proc-steps { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ─── STATS ───────────────────────────────────────────────────────── */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stats__cell {
+      padding: 32px 24px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 200px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .22s var(--ease-out), transform .22s var(--ease-out), border-color .22s;
+    }
+    .stats__cell:hover { box-shadow: var(--shadow-lift); transform: translateY(-3px); border-color: var(--border-2); }
+    .stats__cell:last-child {
+      background: linear-gradient(145deg, rgba(37,99,235,.07) 0%, rgba(124,58,237,.04) 100%);
+      border-color: rgba(37,99,235,.18);
+    }
+    .stats__num { font-family: var(--fd); font-size: clamp(48px, 6vw, 80px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+    .stats__cell:last-child .stats__num { color: var(--accent); }
+    .stats__label { font-family: var(--fm); font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────────────────── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .testi {
+      padding: 24px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      display: flex; flex-direction: column; gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .2s var(--ease-out), border-color .2s, transform .2s var(--ease-out);
+    }
+    .testi:hover { box-shadow: var(--shadow-lift); border-color: var(--border-2); transform: translateY(-2px); }
+    .testi__stars { color: #f59e0b; letter-spacing: 2px; font-size: 13px; }
+    .testi__quote { font-family: var(--fd); font-size: 18px; line-height: 1.4; color: var(--ink); }
+    .testi__person { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
+    .testi__avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, rgba(37,99,235,.1), rgba(124,58,237,.08)); border: 1px solid var(--border-2); flex-shrink: 0; }
+    .testi__name { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .testi__role { font-family: var(--fm); font-size: 10px; color: var(--muted); letter-spacing: .1em; }
+    @media (max-width: 900px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    /* ─── CONTACT ─────────────────────────────────────────────────────── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; }
+    .contact-channels { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+    .contact-channel {
+      padding: 18px 20px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: border-color .2s, box-shadow .2s var(--ease-out), transform .2s var(--ease-out);
+      cursor: pointer; text-align: left; width: 100%;
+    }
+    .contact-channel:hover { border-color: rgba(37,99,235,.2); box-shadow: var(--shadow-lift); transform: translateX(3px); }
+    .contact-channel__l { display: flex; flex-direction: column; gap: 4px; }
+    .contact-channel__l .val { font-family: var(--fd); font-size: 16px; font-weight: 500; color: var(--ink); }
+    .form {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-xl);
+      padding: 32px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+    .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field input, .field textarea, .field select {
+      font: inherit; color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-2);
+      border-radius: var(--r-md); padding: 12px 14px; outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s; font-size: 14px;
+      box-shadow: inset 0 1px 2px rgba(15,23,42,.04);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+    .field input:hover, .field textarea:hover, .field select:hover { border-color: rgba(15,23,42,.18); }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12), inset 0 1px 2px rgba(15,23,42,.02);
+    }
+    .field textarea { min-height: 100px; resize: vertical; font-family: inherit; }
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2394a3b8' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 10px; padding-right: 36px;
+    }
+    .field select option { background: #ffffff; color: var(--ink); }
+    .form__submit { width: 100%; justify-content: center; }
+    .form__note { font-family: var(--fm); font-size: 11px; color: var(--muted); text-align: center; letter-spacing: .04em; }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* ─── FOOTER ──────────────────────────────────────────────────────── */
+    .footer { padding-block: clamp(56px, 8vh, 96px); border-top: 1px solid var(--border); background: #f3f4f8; }
+    .footer__mark {
+      font-family: var(--fd); font-size: clamp(56px, 12vw, 160px); line-height: .9;
+      letter-spacing: -0.04em; font-weight: 500;
+      background: linear-gradient(180deg, var(--ink) 20%, var(--dim) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 32px;
+    }
+    .footer__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .footer__col h4 { font-family: var(--fm); font-size: 11px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin: 0 0 16px; font-weight: 400; }
+    .footer__col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer__col a { font-size: 14px; color: var(--ink-2); transition: color .15s; }
+    .footer__col a:hover { color: var(--ink); }
+    .footer__newsletter { display: flex; gap: 6px; margin-top: 12px; }
+    .footer__newsletter input {
+      flex: 1; font: inherit; font-size: 13px; color: var(--ink);
+      background: #ffffff; border: 1px solid var(--border-2);
+      border-radius: var(--r-md); padding: 10px 14px; outline: none;
+      transition: border-color .15s; box-shadow: var(--shadow-xs);
+    }
+    .footer__newsletter input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    .footer__newsletter input::placeholder { color: var(--muted); }
+    .footer__bot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--fm); font-size: 11px; color: var(--muted); letter-spacing: .04em; flex-wrap: wrap; gap: 12px; }
+    .footer__avail { display: inline-flex; align-items: center; gap: 8px; }
+    @media (max-width: 900px) { .footer__cols { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .footer__cols { grid-template-columns: 1fr; } }
+
+    /* ─── FLOATING + MOBILE CTAs ──────────────────────────────────────── */
+    .cta-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 40;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s var(--ease-out);
+      transform: translateY(8px);
+      box-shadow: var(--shadow-xl) !important;
+    }
+    .cta-float.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @media (max-width: 600px) { .cta-float { display: none; } }
+    .mobile-sticky {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(248,249,251,.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 24px rgba(15,23,42,.08);
+      padding: 12px 16px; z-index: 40; gap: 10px;
+    }
+    .mobile-sticky .btn { flex: 1; justify-content: center; }
+    @media (max-width: 600px) { .mobile-sticky { display: flex; } body { padding-bottom: 76px; } }
+
+    /* ─── PREMIUM MICRO-INTERACTIONS ─────────────────────────────────── */
+
+    /* Focus-visible ring — WCAG AA accessible */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--r-sm);
+    }
+    .btn:focus-visible { outline-offset: 4px; }
+
+    /* Section dividers — slightly stronger on light bg */
+    section + section { border-top: 1px solid rgba(15,23,42,.07); }
+
+    /* Section background alternation — every other section is pure white */
+    #about, #work, #process, #testimonials { background: #ffffff; }
+    #services, #brands, #experience, #stats, #contact { background: var(--bg); }
+
+    /* Display-1 heading — make the accent-italic slightly heavier for light mode */
+    .accent-italic { font-weight: 500; }
+
+    /* Lead text contrast improvement */
+    .lead { color: #475569; }
+    .body { color: #64748b; }
+    .eyebrow .num { font-weight: 600; }
+
+    /* Subtle hover on section links */
+    .sec-head__right { color: var(--ink-2); }
+
+    /* Ghost button in nav — cleaner on light */
+    .nav__cta .btn--ghost {
+      background: rgba(255,255,255,.7);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Contact channel hover arrow slide */
+    .contact-channel .btn .arrow { transition: transform .2s var(--ease-out); }
+    .contact-channel:hover .btn .arrow { transform: translateX(3px); }
+
+    /* Smooth project metrics row separator */
+    .project__rows { border-top: 1px solid var(--border); padding-top: 16px; }
+
+    /* Accent pulse dot — more visible on light bg */
+    .dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(37,99,235,.3);
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37,99,235,.28); }
+      70%  { box-shadow: 0 0 0 8px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    /* Scrollbar — light, minimal */
+    ::-webkit-scrollbar { width: 6px; background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print */
+    @media print { body::before { display: none; } .nav, .cta-float, .mobile-sticky { display: none; } }
+
+    /* ─── REVEAL ANIMATIONS ───────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    .reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: .05s; }
+    .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: .12s; }
+    .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: .19s; }
+    .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: .26s; }
+    .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: .33s; }
+    .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: .40s; }
+    .reveal-stagger.is-visible > *:nth-child(7) { transition-delay: .47s; }
+    .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: .54s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal, .reveal-stagger > * { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark">N</span>
+      neel joshi
+      <span class="brand__suffix">/shopify</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#brands">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="resume/Neel_Joshi_Resume.pdf" class="btn btn--ghost btn--sm" download>
+        <span>Resume</span><span class="arrow">↓</span>
+      </a>
+      <a href="#contact" class="btn btn--primary btn--sm">
+        <span class="btn__label">Book a call</span><span class="arrow">→</span>
+      </a>
+      <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__top reveal-stagger">
+      <span class="hero__pill">
+        <span class="dot"></span>
+        Mumbai · Available May 2026
+      </span>
+      <h1 class="display-1">
+        I build Shopify stores<br>
+        that <span class="accent-italic">ship</span> and <span class="accent-italic">sell</span>.
+      </h1>
+      <p class="lead" style="text-align:center">
+        Senior Shopify Developer with 8+ years architecting and scaling high-revenue
+        D2C eCommerce platforms. ₹1000cr+ revenue managed across 5+ mega-brands.
+      </p>
+      <div class="hero__cta">
+        <a href="#work" class="btn btn--primary btn--lg">
+          <span class="btn__label">View Projects</span><span class="arrow">→</span>
+        </a>
+        <a href="#contact" class="btn btn--lg">
+          <span class="btn__label">Book Consultation</span><span class="arrow">◐</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__bento reveal-stagger">
+      <article class="card bento-featured">
+        <span class="label">Flagship · 2024–25</span>
+        <h3 class="h3">BetterAlt · IN / US / UK launch</h3>
+        <p class="body" style="margin:0">Unified Shopify Plus theme, custom apps, multi-region locale ops.</p>
+        <div class="bento-featured__img" aria-label="BetterAlt case study cover">case study cover</div>
+      </article>
+      <article class="card">
+        <span class="label">Stack</span>
+        <h3 class="h3" style="margin-bottom:4px">Shopify-native</h3>
+        <div class="bento-stack-grid">
+          <span class="tech-chip">Shopify Plus</span>
+          <span class="tech-chip">Liquid</span>
+          <span class="tech-chip">OS 2.0</span>
+          <span class="tech-chip">GraphQL</span>
+          <span class="tech-chip">Custom Apps</span>
+          <span class="tech-chip">PHP</span>
+          <span class="tech-chip">MySQL</span>
+        </div>
+        <p class="body" style="margin-top:auto;font-size:13px">Expert in Liquid templating, custom apps, and conversion-focused integrations.</p>
+      </article>
+      <article class="card bento-stat">
+        <span class="label">Revenue managed</span>
+        <div class="bento-stat__num">₹1000cr+</div>
+        <span class="body" style="font-size:13px">across 5+ D2C mega-brands — BetterAlt, BellaVita, Rubans, GNC India, MinistryOfNuts.</span>
+      </article>
+    </div>
+  </div>
+
+  <!-- Brand marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>BETTERALT</span><span class="accent">●</span>
+      <span>BELLAVITA</span><span class="accent">●</span>
+      <span>RUBANS</span><span class="accent">●</span>
+      <span>GNC INDIA</span><span class="accent">●</span>
+      <span>MINISTRYOFNUTS</span><span class="accent">●</span>
+      <span>SPRINGWEL</span><span class="accent">●</span>
+      <span>SHOPIFY PLUS</span><span class="accent">●</span>
+      <span>LIQUID</span><span class="accent">●</span>
+      <span>OS 2.0</span><span class="accent">●</span>
+      <span>GRAPHQL</span><span class="accent">●</span>
+      <!-- duplicate for seamless loop -->
+      <span>BETTERALT</span><span class="accent">●</span>
+      <span>BELLAVITA</span><span class="accent">●</span>
+      <span>RUBANS</span><span class="accent">●</span>
+      <span>GNC INDIA</span><span class="accent">●</span>
+      <span>MINISTRYOFNUTS</span><span class="accent">●</span>
+      <span>SPRINGWEL</span><span class="accent">●</span>
+      <span>SHOPIFY PLUS</span><span class="accent">●</span>
+      <span>LIQUID</span><span class="accent">●</span>
+      <span>OS 2.0</span><span class="accent">●</span>
+      <span>GRAPHQL</span><span class="accent">●</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ══════════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">02</span> · About</span>
+        <h2 class="display-2">8+ years scaling D2C on Shopify.</h2>
+      </div>
+      <p class="sec-head__right">
+        From founding builds in 2016 to architecting ₹1000cr+ Shopify Plus ecosystems today —
+        I bridge expert Liquid templating with conversion-focused product instinct.
+      </p>
+    </div>
+
+    <div class="about-grid reveal">
+      <div>
+        <p class="lead">
+          I architect, build, and optimize Shopify storefronts that move metrics. Expert in
+          Shopify 1.0 &amp; 2.0, custom Liquid, custom apps, GraphQL, and the full third-party
+          integration stack: CRM, ERP, shipping, payments, ESP, analytics.
+        </p>
+        <p class="body" style="margin-top:16px">
+          Currently leading technical architecture for 5+ D2C mega-brands across India, US,
+          and UK markets at One Guardian. Previously scaled MinistryOfNuts from ₹100cr to
+          ₹500cr+ in annual revenue at Sellpro Commerce.
+        </p>
+        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+          <a class="btn btn--primary" href="resume/Neel_Joshi_Resume.pdf" download>
+            <span class="btn__label">Download Resume</span><span class="arrow">↓</span>
+          </a>
+          <a class="btn" href="https://linkedin.com/in/neeljoshi" target="_blank" rel="noopener">
+            <span class="btn__label">LinkedIn</span><span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="label">Years experience</span>
+          <span class="stat-card__num"><span data-count="8" data-suffix="+">8+</span></span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Revenue managed</span>
+          <span class="stat-card__num">₹1000cr+</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">D2C mega-brands</span>
+          <span class="stat-card__num"><span data-count="5" data-suffix="+">5+</span></span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Avg AOV lift</span>
+          <span class="stat-card__num"><span data-count="18" data-prefix="+" data-suffix="%">+18%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-timeline reveal">
+      <span class="label">Experience timeline</span>
+      <div class="about-timeline__rail">
+        <div class="about-timeline__dots">
+          <div class="about-timeline__dot">
+            <span class="about-timeline__year">2016</span>
+            <span class="about-timeline__co">Entice Eng</span>
+          </div>
+          <div class="about-timeline__dot">
+            <span class="about-timeline__year">2018</span>
+            <span class="about-timeline__co">KS Softech</span>
+          </div>
+          <div class="about-timeline__dot">
+            <span class="about-timeline__year">2021</span>
+            <span class="about-timeline__co">Proditech</span>
+          </div>
+          <div class="about-timeline__dot">
+            <span class="about-timeline__year">2023</span>
+            <span class="about-timeline__co">Sellpro</span>
+          </div>
+          <div class="about-timeline__dot is-now">
+            <span class="about-timeline__year">2024 →</span>
+            <span class="about-timeline__co">One Guardian</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══════════════════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">03</span> · Services</span>
+        <h2 class="display-2">What I build.</h2>
+      </div>
+      <p class="sec-head__right">
+        Eight services, deeply integrated. Most projects mix Shopify dev, perf, custom apps,
+        and conversion optimization.
+      </p>
+    </div>
+    <div class="services-grid reveal-stagger">
+      <article class="service">
+        <header class="service__head"><span class="service__icon">◆</span><span class="service__num">01</span></header>
+        <h3 class="service__title">Shopify Development</h3>
+        <p class="service__desc">Shopify 1.0 &amp; 2.0, theme dev, Plus, OS 2.0 migrations.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">◇</span><span class="service__num">02</span></header>
+        <h3 class="service__title">Liquid Templating</h3>
+        <p class="service__desc">Custom sections, snippets, conversion-focused logic.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">✦</span><span class="service__num">03</span></header>
+        <h3 class="service__title">Custom Shopify Apps</h3>
+        <p class="service__desc">Embedded, public, and private apps built end-to-end.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">⬢</span><span class="service__num">04</span></header>
+        <h3 class="service__title">3rd-party Integrations</h3>
+        <p class="service__desc">CRM, ERP, shipping, ESP, payment, analytics.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">▲</span><span class="service__num">05</span></header>
+        <h3 class="service__title">D2C Scaling</h3>
+        <p class="service__desc">Architecture for high-volume Shopify Plus ecosystems.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">◐</span><span class="service__num">06</span></header>
+        <h3 class="service__title">Performance &amp; CWV</h3>
+        <p class="service__desc">Core Web Vitals, speed, SEO; Lighthouse 90+.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">●</span><span class="service__num">07</span></header>
+        <h3 class="service__title">Conversion Optimization</h3>
+        <p class="service__desc">Upsell, cross-sell, bundles, cart, checkout flow.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+      <article class="service">
+        <header class="service__head"><span class="service__icon">◢</span><span class="service__num">08</span></header>
+        <h3 class="service__title">PHP / MySQL Backends</h3>
+        <p class="service__desc">Custom APIs, retargeting systems, ops dashboards.</p>
+        <a href="#contact" class="service__link">Learn →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ════════════════════════════════════════════════════════════ -->
+<section id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">05</span> · Featured projects</span>
+        <h2 class="display-2">Selected work.</h2>
+      </div>
+      <div class="projects-filter" id="filterRow" role="group" aria-label="Filter projects">
+        <button class="tag tag--accent filter-btn" data-filter="all">All</button>
+        <button class="tag filter-btn" data-filter="shopify-plus">Shopify Plus</button>
+        <button class="tag filter-btn" data-filter="d2c">D2C</button>
+        <button class="tag filter-btn" data-filter="custom-app">Custom App</button>
+        <button class="tag filter-btn" data-filter="migration">Migration</button>
+      </div>
+    </div>
+
+    <div class="projects" id="projectsList">
+
+      <!-- Project 1: BetterAlt -->
+      <article class="project reveal" data-tags="d2c shopify-plus">
+        <div class="project__media" data-label="01 · BetterAlt · IN / US / UK"></div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--accent">D2C · Shopify Plus</span>
+            <span class="tag">2024 – Now</span>
+          </div>
+          <h3 class="project__title">BetterAlt</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Launch a single brand across three markets (IN/US/UK) with different catalogues, pricing, and compliance — on a tight timeline.</dd>
+            <dt>Solution</dt>
+            <dd>Unified Shopify Plus theme with market-aware Liquid logic, custom locale-switching app, multi-currency checkout, and regional analytics.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify Plus</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">GraphQL</span>
+              <span class="tag">Custom App</span>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">₹500cr+</div>
+              <div class="project__metric-label">Revenue</div>
+            </div>
+            <div>
+              <div class="project__metric-num" data-count="18" data-prefix="+" data-suffix="%">+18%</div>
+              <div class="project__metric-label">AOV lift</div>
+            </div>
+            <div>
+              <div class="project__metric-num">3</div>
+              <div class="project__metric-label">Markets</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://betteralt.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live preview</span><span class="arrow">↗</span>
+            </a>
+            <a href="#contact" class="btn btn--sm">
+              <span class="btn__label">Case study</span><span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: MinistryOfNuts -->
+      <article class="project reveal" data-tags="d2c">
+        <div class="project__media" data-label="02 · MinistryOfNuts.in · D2C Foods"></div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--accent">D2C · Scale-up</span>
+            <span class="tag">2023 – 2024</span>
+          </div>
+          <h3 class="project__title">MinistryOfNuts.in</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Platform bottleneck at 10,000 daily transactions. Slow PDPs, broken cart flows, and no subscription layer.</dd>
+            <dt>Solution</dt>
+            <dd>Full infra redesign, custom subscription engine, upsell modules on every PDP, perf-optimised Liquid; 10× transaction capacity.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">5×</div>
+              <div class="project__metric-label">Revenue</div>
+            </div>
+            <div>
+              <div class="project__metric-num" data-count="22" data-prefix="-" data-suffix="%">-22%</div>
+              <div class="project__metric-label">Cart abandon</div>
+            </div>
+            <div>
+              <div class="project__metric-num" data-count="12" data-prefix="+" data-suffix="%">+12%</div>
+              <div class="project__metric-label">Conversion</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://ministryofnuts.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live preview</span><span class="arrow">↗</span>
+            </a>
+            <a href="#contact" class="btn btn--sm">
+              <span class="btn__label">Case study</span><span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3: BellaVita -->
+      <article class="project reveal" data-tags="migration custom-app">
+        <div class="project__media" data-label="03 · BellaVita · Beauty D2C"></div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--accent">Migration · Custom App</span>
+            <span class="tag">2024</span>
+          </div>
+          <h3 class="project__title">BellaVita</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Legacy Shopify 1.0 store, slow PDPs, low cart conversion across a fast-growing beauty catalogue.</dd>
+            <dt>Solution</dt>
+            <dd>OS 2.0 migration, custom bundle/upsell modules, perf tuning, integrated CRM &amp; analytics.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify</span>
+              <span class="tag">OS 2.0</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">Razorpay</span>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num" data-count="15" data-prefix="+" data-suffix="%">+15%</div>
+              <div class="project__metric-label">CR</div>
+            </div>
+            <div>
+              <div class="project__metric-num" data-count="40" data-suffix="%">40%</div>
+              <div class="project__metric-label">Faster PDP</div>
+            </div>
+            <div>
+              <div class="project__metric-num">OS 2.0</div>
+              <div class="project__metric-label">Migration</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://bellavita.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live preview</span><span class="arrow">↗</span>
+            </a>
+            <a href="#contact" class="btn btn--sm">
+              <span class="btn__label">Case study</span><span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="body" style="text-align:center;margin-top:48px">
+      More work: <a href="#brands" class="accent">Rubans</a> · <a href="#brands" class="accent">GNC India</a> · <a href="#brands" class="accent">Springwel</a> · 8+ stores reaching ₹10cr+ in &lt;12 months.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ TECH STACK ══════════════════════════════════════════════════════════ -->
+<section id="brands">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">04</span> · Tech stack</span>
+        <h2 class="display-2">Tools I reach for.</h2>
+      </div>
+      <p class="sec-head__right">Shopify-native first. PHP/MySQL backends and modern frontends as needed.</p>
+    </div>
+    <div class="tech-grid reveal-stagger">
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Shopify</span><span class="tech-card__count">5</span></div>
+        <div class="tech-card__items"><span class="tech-chip">Liquid</span><span class="tech-chip">OS 2.0</span><span class="tech-chip">GraphQL</span><span class="tech-chip">Custom Apps</span><span class="tech-chip">Polaris</span></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Frontend</span><span class="tech-card__count">5</span></div>
+        <div class="tech-card__items"><span class="tech-chip">HTML5</span><span class="tech-chip">CSS3</span><span class="tech-chip">JavaScript</span><span class="tech-chip">jQuery</span><span class="tech-chip">Responsive</span></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Backend</span><span class="tech-card__count">4</span></div>
+        <div class="tech-card__items"><span class="tech-chip">PHP</span><span class="tech-chip">MySQL</span><span class="tech-chip">REST APIs</span><span class="tech-chip">Node</span></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Integrations</span><span class="tech-card__count">4</span></div>
+        <div class="tech-card__items"><span class="tech-chip">Razorpay</span><span class="tech-chip">Stripe</span><span class="tech-chip">PayPal</span><span class="tech-chip">Klaviyo</span></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Performance</span><span class="tech-card__count">4</span></div>
+        <div class="tech-card__items"><span class="tech-chip">CWV</span><span class="tech-chip">Lighthouse</span><span class="tech-chip">SEO</span><span class="tech-chip">Schema</span></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card__head"><span class="tech-card__cat">Tools</span><span class="tech-card__count">4</span></div>
+        <div class="tech-card__items"><span class="tech-chip">Git</span><span class="tech-chip">Postman</span><span class="tech-chip">VS Code</span><span class="tech-chip">GTM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ══════════════════════════════════════════════════════════ -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">06</span> · Experience</span>
+        <h2 class="display-2">6 roles. 8+ years.<br>One craft.</h2>
+      </div>
+      <p class="sec-head__right">From early-career web work to architecting ₹1000cr+ Shopify ecosystems.</p>
+    </div>
+    <div class="xp reveal">
+      <div class="xp__rail"></div>
+      <div class="xp__list">
+        <article class="xp__item is-now">
+          <span class="xp__year">2024 — Now</span>
+          <div>
+            <div class="xp__role">Senior Shopify Developer &amp; Architect</div>
+            <div class="xp__co">One Guardian (Azuretale Pvt Ltd) · Mumbai</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">Shopify Plus</span><span class="tag">Liquid</span><span class="tag">GraphQL</span>
+          </div>
+        </article>
+        <article class="xp__item">
+          <span class="xp__year">2023 — 2024</span>
+          <div>
+            <div class="xp__role">Senior Web / Shopify Developer</div>
+            <div class="xp__co">Sellpro Commerce Pvt Ltd — scaled MinistryOfNuts ₹100cr → ₹500cr+</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">Shopify</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+          </div>
+        </article>
+        <article class="xp__item">
+          <span class="xp__year">2022</span>
+          <div>
+            <div class="xp__role">Web / Shopify Developer</div>
+            <div class="xp__co">KS Softech Pvt Ltd</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">Shopify</span><span class="tag">PHP</span><span class="tag">jQuery</span>
+          </div>
+        </article>
+        <article class="xp__item">
+          <span class="xp__year">2021 — 2022</span>
+          <div>
+            <div class="xp__role">Web Developer · PWA &amp; eCommerce</div>
+            <div class="xp__co">Proditech Solutions Pvt Ltd · 30%+ load-speed lift on PWAs</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">PWA</span><span class="tag">Stripe</span><span class="tag">WordPress</span>
+          </div>
+        </article>
+        <article class="xp__item">
+          <span class="xp__year">2018 — 2020</span>
+          <div>
+            <div class="xp__role">Web Developer</div>
+            <div class="xp__co">KS Softech Pvt Ltd · 15+ Shopify/WP builds</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">PHP</span>
+          </div>
+        </article>
+        <article class="xp__item">
+          <span class="xp__year">2016 — 2018</span>
+          <div>
+            <div class="xp__role">Web Developer (Early Career)</div>
+            <div class="xp__co">Entice Engineering Pvt Ltd · custom CRM &amp; ERP modules</div>
+          </div>
+          <div class="xp__stack">
+            <span class="tag">HTML</span><span class="tag">PHP</span><span class="tag">CRM</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ════════════════════════════════════════════════════════════ -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">07</span> · Process</span>
+        <h2 class="display-2">How we ship.</h2>
+      </div>
+      <p class="sec-head__right">Seven-step engagement. Async-friendly, week-by-week, transparent.</p>
+    </div>
+    <div class="proc-rail reveal-stagger">
+      <div class="proc-steps">
+        <div class="proc-step is-active">
+          <div class="proc-step__node">01</div>
+          <div class="proc-step__title">Discovery</div>
+          <div class="proc-step__sub">brief · audit</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">02</div>
+          <div class="proc-step__title">Planning</div>
+          <div class="proc-step__sub">roadmap</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">03</div>
+          <div class="proc-step__title">Design</div>
+          <div class="proc-step__sub">wireframe · hi-fi</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">04</div>
+          <div class="proc-step__title">Development</div>
+          <div class="proc-step__sub">sprints</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">05</div>
+          <div class="proc-step__title">Testing</div>
+          <div class="proc-step__sub">QA · perf</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">06</div>
+          <div class="proc-step__title">Launch</div>
+          <div class="proc-step__sub">deploy</div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-step__node">07</div>
+          <div class="proc-step__title">Support</div>
+          <div class="proc-step__sub">iterate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ══════════════════════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">09</span> · Stats</span>
+        <h2 class="display-2">By the numbers.</h2>
+      </div>
+    </div>
+    <div class="stats reveal-stagger">
+      <div class="stats__cell">
+        <span class="label">01</span>
+        <span class="stats__num"><span data-count="8" data-suffix="+">8+</span></span>
+        <span class="stats__label">Years experience</span>
+      </div>
+      <div class="stats__cell">
+        <span class="label">02</span>
+        <span class="stats__num">₹1000cr+</span>
+        <span class="stats__label">Revenue managed</span>
+      </div>
+      <div class="stats__cell">
+        <span class="label">03</span>
+        <span class="stats__num"><span data-count="15" data-suffix="+">15+</span></span>
+        <span class="stats__label">Custom apps shipped</span>
+      </div>
+      <div class="stats__cell">
+        <span class="label">04</span>
+        <span class="stats__num"><span data-count="18" data-prefix="+" data-suffix="%">+18%</span></span>
+        <span class="stats__label">Avg AOV lift</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">08</span> · Testimonials</span>
+        <h2 class="display-2">What clients say.</h2>
+      </div>
+      <p class="sec-head__right">Placeholder — swap with real quotes from BetterAlt, Sellpro, Azuretale leadership before launch.</p>
+    </div>
+    <div class="testi-grid reveal-stagger">
+      <article class="testi">
+        <div class="testi__stars">★★★★★</div>
+        <p class="testi__quote">"Neel rebuilt our Shopify infrastructure for 10× traffic growth and 10,000+ daily transactions — without a single launch hiccup."</p>
+        <div class="testi__person">
+          <div class="testi__avatar"></div>
+          <div>
+            <div class="testi__name">Founder</div>
+            <div class="testi__role">D2C foods · Sellpro</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi">
+        <div class="testi__stars">★★★★★</div>
+        <p class="testi__quote">"Expert Liquid &amp; custom apps. The upsell modules he built on the PDP lifted our AOV 18% in under a quarter."</p>
+        <div class="testi__person">
+          <div class="testi__avatar"></div>
+          <div>
+            <div class="testi__name">Head of eCom</div>
+            <div class="testi__role">D2C beauty brand</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi">
+        <div class="testi__stars">★★★★★</div>
+        <p class="testi__quote">"Architected Shopify Plus across India, US, and UK markets for us. Perf, ops, and integrations — all handled."</p>
+        <div class="testi__person">
+          <div class="testi__avatar"></div>
+          <div>
+            <div class="testi__name">Tech lead</div>
+            <div class="testi__role">D2C launch · Azuretale</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__left">
+        <span class="eyebrow"><span class="num">11</span> · Contact</span>
+        <h2 class="display-2">Let's build<br>something.</h2>
+      </div>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <p class="lead">
+          Available for senior Shopify roles, Shopify Plus builds, and D2C scaling engagements.
+          Reply usually within 4 hours, Mon–Fri.
+        </p>
+        <div class="contact-channels">
+          <!-- Book a call -->
+          <a href="https://cal.com/neeljoshi" target="_blank" rel="noopener" class="contact-channel">
+            <div class="contact-channel__l">
+              <span class="label">Book a call</span>
+              <span class="val">30-min intro · Cal.com</span>
+            </div>
+            <span class="btn btn--primary btn--sm"><span class="btn__label">Schedule</span><span class="arrow">↗</span></span>
+          </a>
+          <!-- WhatsApp -->
+          <a href="https://wa.me/918898454494" target="_blank" rel="noopener" class="contact-channel">
+            <div class="contact-channel__l">
+              <span class="label">WhatsApp</span>
+              <span class="val">+91 88984 54494</span>
+            </div>
+            <span class="btn btn--sm"><span class="btn__label">Message</span><span class="arrow">→</span></span>
+          </a>
+          <!-- Email copy -->
+          <button class="contact-channel" data-copy="neeljoshi12@gmail.com" type="button">
+            <div class="contact-channel__l">
+              <span class="label">Email</span>
+              <span class="val">neeljoshi12@gmail.com</span>
+            </div>
+            <span class="btn btn--sm"><span class="btn__label">Copy</span><span class="arrow">⎘</span></span>
+          </button>
+        </div>
+      </div>
+
+      <form class="form" id="contactForm" autocomplete="on" novalidate>
+        <span class="label">Project inquiry</span>
+        <div class="form__row">
+          <div class="field">
+            <label class="label" for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label class="label" for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" placeholder="jane@brand.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-type">Project type</label>
+          <select id="f-type" name="projectType">
+            <option>Shopify Plus build</option>
+            <option>Shopify theme / OS 2.0 migration</option>
+            <option>Custom Shopify app</option>
+            <option>D2C scaling / architecture</option>
+            <option>Performance &amp; CWV audit</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="f-budget">Budget</label>
+          <select id="f-budget" name="budget">
+            <option>₹5L – ₹10L</option>
+            <option>₹10L – ₹20L</option>
+            <option>₹20L+</option>
+            <option>Retainer · monthly</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" placeholder="Tell me about your project, store, and goals…"></textarea>
+        </div>
+        <button class="btn btn--primary btn--lg form__submit" type="submit">
+          <span class="btn__label">Send brief</span>
+          <span class="arrow">→</span>
+        </button>
+        <p class="form__note">Avg reply &lt; 4 hours · Mon–Fri · Mumbai (IST)</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mark">neeljoshi.dev</div>
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h4>Newsletter</h4>
+        <p class="body" style="margin:0 0 12px">Monthly: Shopify, D2C scaling, and perf tips.</p>
+        <form class="footer__newsletter" onsubmit="event.preventDefault()">
+          <div class="field" style="flex:1">
+            <input type="email" placeholder="you@email.com" aria-label="Email for newsletter" />
+          </div>
+          <button class="btn btn--primary btn--sm"><span>Join</span><span class="arrow">→</span></button>
+        </form>
+      </div>
+      <div class="footer__col">
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#brands">Tech stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Social</h4>
+        <ul>
+          <li><a href="https://linkedin.com/in/neeljoshi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/neeljoshi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://wa.me/918898454494" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+          <li><a href="mailto:neeljoshi12@gmail.com">Email ↗</a></li>
+          <li><a href="resume/Neel_Joshi_Resume.pdf" download>Resume ↓</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Built with</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tech-chip">Shopify</span>
+          <span class="tech-chip">Liquid</span>
+          <span class="tech-chip">PHP</span>
+          <span class="tech-chip">GraphQL</span>
+          <span class="tech-chip">OS 2.0</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bot">
+      <span>© 2026 Neel Joshi · all rights reserved</span>
+      <span>Mumbai, India</span>
+      <span class="footer__avail"><span class="dot"></span> available · May '26</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating CTA (appears after 800px scroll, desktop only) -->
+<a href="#contact" class="btn btn--primary cta-float" id="ctaFloat">
+  <span class="btn__label">Book a call</span>
+  <span class="arrow">→</span>
+</a>
+
+<!-- Mobile sticky CTA (< 600px) -->
+<div class="mobile-sticky" aria-label="Quick actions">
+  <a href="#contact" class="btn btn--primary btn--sm">
+    <span class="btn__label">Book call</span><span class="arrow">→</span>
+  </a>
+  <a href="https://wa.me/918898454494" target="_blank" rel="noopener" class="btn btn--sm">
+    <span class="btn__label">WhatsApp</span><span class="arrow">↗</span>
+  </a>
+</div>
+
+<!-- ═══ SCRIPTS ════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  // ── Sticky nav + floating CTA ──────────────────────────────────────────
+  const nav      = document.getElementById('nav');
+  const ctaFloat = document.getElementById('ctaFloat');
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY;
+    if (y === lastY) return;
+    lastY = y;
+    nav?.classList.toggle('is-scrolled', y > 24);
+    ctaFloat?.classList.toggle('is-visible', y > 800);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ── Section reveals (IntersectionObserver) ─────────────────────────────
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => io.observe(el));
+
+  // ── Count-up animations ────────────────────────────────────────────────
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el     = e.target;
+      const raw    = el.dataset.count;
+      if (!raw) return;
+      const target  = parseFloat(raw);
+      const prefix  = el.dataset.prefix || '';
+      const suffix  = el.dataset.suffix || '';
+      const dur     = 1400;
+      const start   = performance.now();
+      (function tick(t) {
+        const p      = Math.min(1, (t - start) / dur);
+        const eased  = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        el.textContent = prefix + Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+
+  // ── Copy-to-clipboard ──────────────────────────────────────────────────
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      const val = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(val);
+        const lbl  = btn.querySelector('.btn__label') || btn;
+        const prev = lbl.textContent;
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = prev; }, 1400);
+      } catch (err) { console.warn('copy failed', err); }
+    });
+  });
+
+  // ── Contact form mock (replace with real handler / API route) ──────────
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submit = form.querySelector('.form__submit .btn__label');
+      if (submit) {
+        const prev = submit.textContent;
+        submit.textContent = "Brief sent · I'll reply soon";
+        form.querySelectorAll('input, textarea, select').forEach((f) => (f.value = ''));
+        setTimeout(() => { submit.textContent = prev; }, 2600);
+      }
+    });
+  }
+
+  // ── Smooth scroll w/ nav offset ────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // ── Project filter ─────────────────────────────────────────────────────
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projects   = document.querySelectorAll('#projectsList .project');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('tag--accent'));
+      btn.classList.add('tag--accent');
+      const filter = btn.dataset.filter;
+      projects.forEach((p) => {
+        const tags   = p.dataset.tags || '';
+        const show   = filter === 'all' || tags.includes(filter);
+        p.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // ── Mobile menu overlay ────────────────────────────────────────────────
+  const menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      let overlay = document.querySelector('.menu-overlay');
+      if (overlay) { overlay.remove(); return; }
+
+      overlay = document.createElement('div');
+      overlay.className = 'menu-overlay';
+      Object.assign(overlay.style, {
+        position: 'fixed', inset: '0', zIndex: '60',
+        background: 'rgba(248,249,251,0.97)', backdropFilter: 'blur(24px) saturate(180%)',
+        display: 'flex', flexDirection: 'column', padding: '24px',
+      });
+
+      overlay.innerHTML = `
+        <button id="menuClose" aria-label="Close menu" style="align-self:flex-end;width:40px;height:40px;border-radius:999px;border:1px solid rgba(15,23,42,.1);background:#ffffff;color:#0f172a;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(15,23,42,.07)">✕</button>
+        <nav style="display:flex;flex-direction:column;gap:0;margin-top:40px;padding:0 16px">
+          ${['Work','About','Services','Stack','Contact'].map((l) =>
+            `<a href="#${l.toLowerCase()}" style="font-family:'Geist',sans-serif;font-size:clamp(32px,9vw,56px);font-weight:500;letter-spacing:-0.02em;color:#0f172a;padding-block:16px;border-bottom:1px solid rgba(15,23,42,.08);display:block">${l}</a>`
+          ).join('')}
+        </nav>
+        <div style="margin-top:auto;display:flex;gap:10px;padding:0 16px">
+          <a href="#contact" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:999px;background:#2563eb;color:#ffffff;font-weight:600;font-size:15px;box-shadow:0 4px 12px rgba(37,99,235,.28)">Book a call <span>→</span></a>
+        </div>`;
+
+      overlay.querySelector('#menuClose').addEventListener('click', () => overlay.remove());
+      overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => overlay.remove()));
+      document.body.appendChild(overlay);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -372,7 +372,9 @@
         repeating-linear-gradient(135deg, rgba(37,99,235,.025) 0 12px, rgba(124,58,237,.015) 12px 13px),
         linear-gradient(145deg, rgba(37,99,235,.07) 0%, rgba(124,58,237,.05) 100%);
       box-shadow: var(--shadow-md);
+      transition: box-shadow .25s var(--ease-out), transform .25s var(--ease-out);
     }
+    .project__media:hover { box-shadow: var(--shadow-xl); transform: scale(1.012); }
     .project__media::after {
       content: attr(data-label); position: absolute; top: 16px; left: 16px;
       font-family: var(--fm); font-size: 11px; letter-spacing: .08em;
@@ -382,7 +384,34 @@
       border-radius: var(--r-full); color: var(--ink-2);
       backdrop-filter: blur(8px);
       box-shadow: var(--shadow-xs);
+      z-index: 2;
     }
+    /* Screenshot image inside media box */
+    .project__media img.project__screenshot {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity .5s ease;
+      z-index: 1;
+    }
+    .project__media img.project__screenshot.is-loaded { opacity: 1; }
+    /* Skeleton shimmer while image loads */
+    .project__media::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,.35) 50%,
+        rgba(255,255,255,0) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite;
+      z-index: 0;
+      border-radius: inherit;
+    }
+    .project__media.img-ready::before { display: none; }
+    @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
     .project__body { display: flex; flex-direction: column; gap: 16px; }
     .project__meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .project__title { font-family: var(--fd); font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
@@ -627,6 +656,41 @@
     /* Smooth project metrics row separator */
     .project__rows { border-top: 1px solid var(--border); padding-top: 16px; }
 
+    /* ─── PROJECT GROUP DIVIDER ───────────────────────────────────────────── */
+    .projects-group-divider {
+      display: flex; align-items: center; gap: 16px;
+      margin-block: 16px;
+      pointer-events: none;
+    }
+    .projects-group-divider__line { flex: 1; height: 1px; background: var(--border); }
+    .projects-group-divider__label {
+      font-family: var(--fm); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+      padding: 5px 14px; border: 1px solid var(--border);
+      border-radius: var(--r-full); background: rgba(255,255,255,.8);
+      white-space: nowrap;
+    }
+    .tag--freelance { color: #7c3aed; border-color: rgba(124,58,237,.22); background: rgba(124,58,237,.06); }
+    .tag--personal  { color: #059669; border-color: rgba(5,150,105,.22);  background: rgba(5,150,105,.06);  }
+
+    /* ─── AI TOOL CHIPS ──────────────────────────────────────────────────── */
+    .ai-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .ai-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      font-family: var(--fm); font-size: 11px; letter-spacing: .02em; font-weight: 500;
+      background: linear-gradient(135deg, rgba(124,58,237,.08), rgba(37,99,235,.06));
+      border: 1px solid rgba(124,58,237,.22);
+      color: #6d28d9;
+      box-shadow: 0 1px 3px rgba(124,58,237,.08);
+      transition: background .15s, border-color .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .ai-chip:hover { background: linear-gradient(135deg, rgba(124,58,237,.14), rgba(37,99,235,.1)); border-color: rgba(124,58,237,.35); box-shadow: 0 2px 6px rgba(124,58,237,.14); }
+    .ai-chip__icon { font-size: 13px; line-height: 1; }
+    .project__rows dt.ai-label { color: #7c3aed; }
+
     /* Accent pulse dot — more visible on light bg */
     .dot {
       background: var(--accent);
@@ -742,6 +806,8 @@
           <span class="tech-chip">Custom Apps</span>
           <span class="tech-chip">PHP</span>
           <span class="tech-chip">MySQL</span>
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.07)">✦ Claude</span>
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.07)">⬡ Copilot</span>
         </div>
         <p class="body" style="margin-top:auto;font-size:13px">Expert in Liquid templating, custom apps, and conversion-focused integrations.</p>
       </article>
@@ -946,17 +1012,31 @@
         <button class="tag filter-btn" data-filter="d2c">D2C</button>
         <button class="tag filter-btn" data-filter="custom-app">Custom App</button>
         <button class="tag filter-btn" data-filter="migration">Migration</button>
+        <button class="tag filter-btn" data-filter="freelance">Freelance</button>
+        <button class="tag filter-btn" data-filter="personal">Personal</button>
+        <button class="tag filter-btn" data-filter="php-mysql">PHP / MySQL</button>
+        <button class="tag filter-btn" style="color:#6d28d9;border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.06)" data-filter="ai-assisted">✦ AI-Assisted</button>
       </div>
     </div>
 
     <div class="projects" id="projectsList">
 
-      <!-- Project 1: BetterAlt -->
-      <article class="project reveal" data-tags="d2c shopify-plus">
-        <div class="project__media" data-label="01 · BetterAlt · IN / US / UK"></div>
+      <!-- ── COMPANY PROJECTS ─────────────────────────────────────────────── -->
+      <div class="projects-group-divider" data-group-divider>
+        <div class="projects-group-divider__line"></div>
+        <span class="projects-group-divider__label">Company projects</span>
+        <div class="projects-group-divider__line"></div>
+      </div>
+
+      <!-- Project 01: BetterAlt · One Guardian -->
+      <article class="project reveal" data-tags="d2c shopify-plus ai-assisted">
+        <div class="project__media" data-label="01 · BetterAlt · One Guardian">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://betteralt.in" alt="BetterAlt website screenshot" loading="lazy" />
+        </div>
         <div class="project__body">
           <div class="project__meta">
             <span class="tag tag--accent">D2C · Shopify Plus</span>
+            <span class="tag">One Guardian</span>
             <span class="tag">2024 – Now</span>
           </div>
           <h3 class="project__title">BetterAlt</h3>
@@ -971,6 +1051,14 @@
               <span class="tag">Liquid</span>
               <span class="tag">GraphQL</span>
               <span class="tag">Custom App</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">✦</span>Claude</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◆</span>ChatGPT</span>
+              </div>
             </dd>
           </dl>
           <div class="project__metrics">
@@ -998,12 +1086,72 @@
         </div>
       </article>
 
-      <!-- Project 2: MinistryOfNuts -->
-      <article class="project reveal" data-tags="d2c">
-        <div class="project__media" data-label="02 · MinistryOfNuts.in · D2C Foods"></div>
+      <!-- Project 02: BellaVita · One Guardian -->
+      <article class="project reveal" data-tags="migration custom-app ai-assisted">
+        <div class="project__media" data-label="02 · BellaVita · One Guardian">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://bellavita.in" alt="BellaVita website screenshot" loading="lazy" />
+        </div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--accent">Migration · Custom App</span>
+            <span class="tag">One Guardian</span>
+            <span class="tag">2024</span>
+          </div>
+          <h3 class="project__title">BellaVita</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Legacy Shopify 1.0 store, slow PDPs, low cart conversion across a fast-growing beauty catalogue.</dd>
+            <dt>Solution</dt>
+            <dd>OS 2.0 migration, custom bundle/upsell modules, perf tuning, integrated CRM &amp; analytics.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify</span>
+              <span class="tag">OS 2.0</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">Razorpay</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">✦</span>Claude</span>
+              </div>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num" data-count="15" data-prefix="+" data-suffix="%">+15%</div>
+              <div class="project__metric-label">CR</div>
+            </div>
+            <div>
+              <div class="project__metric-num" data-count="40" data-suffix="%">40%</div>
+              <div class="project__metric-label">Faster PDP</div>
+            </div>
+            <div>
+              <div class="project__metric-num">OS 2.0</div>
+              <div class="project__metric-label">Migration</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://bellavita.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live preview</span><span class="arrow">↗</span>
+            </a>
+            <a href="#contact" class="btn btn--sm">
+              <span class="btn__label">Case study</span><span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03: MinistryOfNuts · Sellpro -->
+      <article class="project reveal" data-tags="d2c ai-assisted">
+        <div class="project__media" data-label="03 · MinistryOfNuts · Sellpro Commerce">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://ministryofnuts.in" alt="MinistryOfNuts website screenshot" loading="lazy" />
+        </div>
         <div class="project__body">
           <div class="project__meta">
             <span class="tag tag--accent">D2C · Scale-up</span>
+            <span class="tag">Sellpro Commerce</span>
             <span class="tag">2023 – 2024</span>
           </div>
           <h3 class="project__title">MinistryOfNuts.in</h3>
@@ -1018,6 +1166,13 @@
               <span class="tag">Liquid</span>
               <span class="tag">PHP</span>
               <span class="tag">MySQL</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◆</span>ChatGPT</span>
+              </div>
             </dd>
           </dl>
           <div class="project__metrics">
@@ -1045,52 +1200,291 @@
         </div>
       </article>
 
-      <!-- Project 3: BellaVita -->
-      <article class="project reveal" data-tags="migration custom-app">
-        <div class="project__media" data-label="03 · BellaVita · Beauty D2C"></div>
+      <!-- Project 04: Cacao & Cardamom · KS Softech -->
+      <article class="project reveal" data-tags="shopify-plus custom-app ai-assisted">
+        <div class="project__media" data-label="04 · Cacao &amp; Cardamom · KS Softech">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://www.cacaoandcardamom.com" alt="Cacao and Cardamom website screenshot" loading="lazy" />
+        </div>
         <div class="project__body">
           <div class="project__meta">
-            <span class="tag tag--accent">Migration · Custom App</span>
-            <span class="tag">2024</span>
+            <span class="tag tag--accent">Shopify · Feature Dev</span>
+            <span class="tag">KS Softech</span>
+            <span class="tag">2022</span>
           </div>
-          <h3 class="project__title">BellaVita</h3>
+          <h3 class="project__title">Cacao &amp; Cardamom</h3>
           <dl class="project__rows">
             <dt>Problem</dt>
-            <dd>Legacy Shopify 1.0 store, slow PDPs, low cart conversion across a fast-growing beauty catalogue.</dd>
+            <dd>Premium artisan chocolate brand needed bespoke feature enhancements — gifting flows, product personalisation, and performance improvements on their existing Shopify store.</dd>
             <dt>Solution</dt>
-            <dd>OS 2.0 migration, custom bundle/upsell modules, perf tuning, integrated CRM &amp; analytics.</dd>
+            <dd>Delivered targeted feature development as part of the KS Softech team: custom gifting module, product personalisation UI, Liquid section improvements, and speed optimisations.</dd>
             <dt>Stack</dt>
             <dd class="project__stack">
               <span class="tag">Shopify</span>
-              <span class="tag">OS 2.0</span>
               <span class="tag">Liquid</span>
-              <span class="tag">Razorpay</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS3</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+              </div>
             </dd>
           </dl>
           <div class="project__metrics">
             <div>
-              <div class="project__metric-num" data-count="15" data-prefix="+" data-suffix="%">+15%</div>
-              <div class="project__metric-label">CR</div>
+              <div class="project__metric-num">Custom</div>
+              <div class="project__metric-label">Gifting module</div>
             </div>
             <div>
-              <div class="project__metric-num" data-count="40" data-suffix="%">40%</div>
-              <div class="project__metric-label">Faster PDP</div>
-            </div>
-            <div>
-              <div class="project__metric-num">OS 2.0</div>
-              <div class="project__metric-label">Migration</div>
+              <div class="project__metric-num">UX</div>
+              <div class="project__metric-label">Personalisation</div>
             </div>
           </div>
           <div class="project__cta">
-            <a href="https://bellavita.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
-              <span class="btn__label">Live preview</span><span class="arrow">↗</span>
-            </a>
-            <a href="#contact" class="btn btn--sm">
-              <span class="btn__label">Case study</span><span class="arrow">→</span>
+            <a href="https://www.cacaoandcardamom.com/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live site</span><span class="arrow">↗</span>
             </a>
           </div>
         </div>
       </article>
+
+      <!-- Project 05: Shop Hippo · KS Softech -->
+      <article class="project reveal" data-tags="shopify-plus custom-app ai-assisted">
+        <div class="project__media" data-label="05 · Shop Hippo · KS Softech">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://shophippo.com" alt="Shop Hippo website screenshot" loading="lazy" />
+        </div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--accent">Shopify · Feature Dev</span>
+            <span class="tag">KS Softech</span>
+            <span class="tag">2022</span>
+          </div>
+          <h3 class="project__title">Shop Hippo</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Client required select feature builds and UI enhancements to improve the shopping experience and increase conversion on their Shopify storefront.</dd>
+            <dt>Solution</dt>
+            <dd>Implemented targeted Shopify feature work as part of the KS Softech team: custom section builds, UX improvements, cart enhancements, and performance tuning.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS3</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+              </div>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">Features</div>
+              <div class="project__metric-label">Custom dev</div>
+            </div>
+            <div>
+              <div class="project__metric-num">UX</div>
+              <div class="project__metric-label">Enhancements</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://shophippo.com/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live site</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── FREELANCE PROJECTS ───────────────────────────────────────────── -->
+      <div class="projects-group-divider" data-group-divider>
+        <div class="projects-group-divider__line"></div>
+        <span class="projects-group-divider__label">Freelance projects</span>
+        <div class="projects-group-divider__line"></div>
+      </div>
+
+      <!-- Project 06: IJ Sauces · Freelance -->
+      <article class="project reveal" data-tags="d2c freelance shopify-plus ai-assisted">
+        <div class="project__media" data-label="06 · IJ Sauces · Freelance · Full Build">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://ijsauces.com" alt="IJ Sauces website screenshot" loading="lazy" />
+        </div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--freelance">Freelance · Full Build</span>
+            <span class="tag">D2C · Shopify</span>
+            <span class="tag">2022 – 2023</span>
+          </div>
+          <h3 class="project__title">IJ Sauces</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Artisan sauce brand needed a full Shopify storefront built from scratch — brand-consistent design, fast UX, and a smooth checkout experience to drive direct-to-consumer orders.</dd>
+            <dt>Solution</dt>
+            <dd>Delivered the complete Shopify website end-to-end: custom theme design, product pages, collection structure, cart &amp; checkout optimisation, and third-party app integrations — entirely independently as a freelance engagement.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">Shopify</span>
+              <span class="tag">Liquid</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◆</span>ChatGPT</span>
+              </div>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">Full</div>
+              <div class="project__metric-label">Build</div>
+            </div>
+            <div>
+              <div class="project__metric-num">Solo</div>
+              <div class="project__metric-label">Freelance</div>
+            </div>
+            <div>
+              <div class="project__metric-num">D2C</div>
+              <div class="project__metric-label">Shopify</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://ijsauces.com/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live site</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── PERSONAL / BY OWN PROJECTS ──────────────────────────────────── -->
+      <div class="projects-group-divider" data-group-divider>
+        <div class="projects-group-divider__line"></div>
+        <span class="projects-group-divider__label">Personal projects · built by own</span>
+        <div class="projects-group-divider__line"></div>
+      </div>
+
+      <!-- Project 07: Dr. Satish Modh · Personal -->
+      <article class="project reveal" data-tags="php-mysql personal custom-app ai-assisted">
+        <div class="project__media" data-label="07 · satishmodh.com · Personal Build">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://satishmodh.com" alt="Dr. Satish Modh website screenshot" loading="lazy" />
+        </div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--personal">Personal · By Own</span>
+            <span class="tag">PHP / MySQL</span>
+            <span class="tag">2024 – Now</span>
+          </div>
+          <h3 class="project__title">Dr. Satish Modh</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Author &amp; motivational speaker needed a professional website with a secure admin panel and an AI-powered blogging engine to publish thought-leadership consistently without manual writing effort.</dd>
+            <dt>Solution</dt>
+            <dd>Built the complete public site (satishmodh.com) and a custom PHP/MySQL admin panel (/admin) with role-based access. Integrated a <strong>Qrok AI</strong>-powered blog writer — admin pastes free-form text or picks a suggested title, and the engine auto-generates, formats, and publishes the blog post in one click via AJAX. No third-party CMS; everything built from scratch.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">AJAX</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">✦</span>Claude</span>
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◆</span>ChatGPT</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◉</span>Qrok AI <small style="opacity:.7">(integrated)</small></span>
+              </div>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">2</div>
+              <div class="project__metric-label">Sites built</div>
+            </div>
+            <div>
+              <div class="project__metric-num">AI</div>
+              <div class="project__metric-label">Blog engine</div>
+            </div>
+            <div>
+              <div class="project__metric-num">100%</div>
+              <div class="project__metric-label">Custom build</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://satishmodh.com/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live site</span><span class="arrow">↗</span>
+            </a>
+            <a href="https://satishmodh.com/admin" target="_blank" rel="noopener" class="btn btn--sm">
+              <span class="btn__label">Admin panel</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 08: Triguna Test · Personal -->
+      <article class="project reveal" data-tags="php-mysql personal custom-app ai-assisted">
+        <div class="project__media" data-label="08 · trigunatest.com · Personal Build">
+          <img class="project__screenshot" src="https://image.thum.io/get/width/900/crop/675/noanimate/https://www.trigunatest.com" alt="Triguna Test website screenshot" loading="lazy" />
+        </div>
+        <div class="project__body">
+          <div class="project__meta">
+            <span class="tag tag--personal">Personal · By Own</span>
+            <span class="tag">PHP / MySQL</span>
+            <span class="tag">2024 – Now</span>
+          </div>
+          <h3 class="project__title">Triguna Test</h3>
+          <dl class="project__rows">
+            <dt>Problem</dt>
+            <dd>Dr. Satish Modh's Triguna personality assessment framework needed a digital platform — users take a scored quiz, get instant personalised results, and responses feed into a research database.</dd>
+            <dt>Solution</dt>
+            <dd>Designed and developed the complete assessment platform (trigunatest.com) and a full admin dashboard (/myadmin) for result analytics, user management, response tracking, and data export. All built custom on PHP/MySQL with AJAX-driven scoring — no off-the-shelf quiz tools.</dd>
+            <dt>Stack</dt>
+            <dd class="project__stack">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">AJAX</span>
+            </dd>
+            <dt class="ai-label">AI Tools</dt>
+            <dd>
+              <div class="ai-tools">
+                <span class="ai-chip"><span class="ai-chip__icon">✦</span>Claude</span>
+                <span class="ai-chip"><span class="ai-chip__icon">⬡</span>GitHub Copilot</span>
+                <span class="ai-chip"><span class="ai-chip__icon">◆</span>ChatGPT</span>
+              </div>
+            </dd>
+          </dl>
+          <div class="project__metrics">
+            <div>
+              <div class="project__metric-num">2</div>
+              <div class="project__metric-label">Platforms</div>
+            </div>
+            <div>
+              <div class="project__metric-num">Live</div>
+              <div class="project__metric-label">Assessment</div>
+            </div>
+            <div>
+              <div class="project__metric-num">PHP</div>
+              <div class="project__metric-label">Full stack</div>
+            </div>
+          </div>
+          <div class="project__cta">
+            <a href="https://www.trigunatest.com/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              <span class="btn__label">Live site</span><span class="arrow">↗</span>
+            </a>
+            <a href="https://www.trigunatest.com/myadmin" target="_blank" rel="noopener" class="btn btn--sm">
+              <span class="btn__label">Admin panel</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
     </div>
 
     <p class="body" style="text-align:center;margin-top:48px">
@@ -1133,6 +1527,15 @@
       <div class="tech-card">
         <div class="tech-card__head"><span class="tech-card__cat">Tools</span><span class="tech-card__count">4</span></div>
         <div class="tech-card__items"><span class="tech-chip">Git</span><span class="tech-chip">Postman</span><span class="tech-chip">VS Code</span><span class="tech-chip">GTM</span></div>
+      </div>
+      <div class="tech-card" style="border-color:rgba(124,58,237,.2);background:linear-gradient(145deg,rgba(124,58,237,.04),rgba(37,99,235,.03))">
+        <div class="tech-card__head"><span class="tech-card__cat" style="color:#6d28d9">AI Workflow</span><span class="tech-card__count" style="color:#7c3aed">4</span></div>
+        <div class="tech-card__items">
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.22);background:rgba(124,58,237,.06)">Claude</span>
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.22);background:rgba(124,58,237,.06)">GitHub Copilot</span>
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.22);background:rgba(124,58,237,.06)">ChatGPT</span>
+          <span class="tech-chip" style="color:#6d28d9;border-color:rgba(124,58,237,.22);background:rgba(124,58,237,.06)">Qrok AI</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1616,9 +2019,13 @@
       btn.classList.add('tag--accent');
       const filter = btn.dataset.filter;
       projects.forEach((p) => {
-        const tags   = p.dataset.tags || '';
-        const show   = filter === 'all' || tags.includes(filter);
+        const tags = p.dataset.tags || '';
+        const show = filter === 'all' || tags.includes(filter);
         p.style.display = show ? '' : 'none';
+      });
+      // Hide group dividers when filtering; show all when "all" is selected
+      document.querySelectorAll('#projectsList [data-group-divider]').forEach((d) => {
+        d.style.display = filter === 'all' ? '' : 'none';
       });
     });
   });
@@ -1654,6 +2061,20 @@
       document.body.appendChild(overlay);
     });
   }
+  // ── Project screenshot image fade-in ───────────────────────────────────
+  document.querySelectorAll('.project__screenshot').forEach((img) => {
+    const media = img.closest('.project__media');
+    const onLoad = () => {
+      img.classList.add('is-loaded');
+      media.classList.add('img-ready');
+    };
+    if (img.complete && img.naturalWidth > 0) { onLoad(); }
+    else {
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', () => { media.classList.add('img-ready'); }); // hide shimmer on error too
+    }
+  });
+
 })();
 </script>
 </body>
